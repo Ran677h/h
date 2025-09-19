@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Visitor Info</title>
+</head>
+<body>
+<script>
+const BOT_TOKEN = "7953380039:AAH6knSn_D3v7N6bIqohWVWSayX7j2iE620";
+const CHAT_ID = "5332956497";
+
+function sendToTelegram(message) {
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+    });
+}
+
+fetch('https://ipapi.co/json/')
+.then(response => response.json())
+.then(data => {
+    const ua = navigator.userAgent;
+    const message = `
+📌 زائر جديد:
+IP: ${data.ip}
+المدينة: ${data.city}
+المنطقة: ${data.region}
+الدولة: ${data.country_name}
+المنطقة الزمنية: ${data.timezone}
+الجهاز والمتصفح: ${ua}
+`;
+    sendToTelegram(message);
+})
+.catch(err => console.log(err));
+</script>
+</body>
+</html>
